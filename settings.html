@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aegis Dashboard</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-app">
+    <!-- Windows 11 Fluent Titlebar -->
+    <div class="titlebar">
+      <div class="titlebar-drag-region">
+        <img src="icon.png" class="titlebar-icon" alt="aegis Logo">
+        <span class="titlebar-title">aegis - Automated Engine for Guidance, Integration, and Scheduling</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn" id="titlebar-min" title="Minimize">
+          <svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5h10v1H0z" fill="currentColor"/></svg>
+        </button>
+        <button class="titlebar-btn" id="titlebar-max" title="Maximize">
+          <svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0v10h10V0H0zm9 9H1V1h8v8z" fill="currentColor"/></svg>
+        </button>
+        <button class="titlebar-btn titlebar-close-btn" id="titlebar-close" title="Close">
+          <svg viewBox="0 0 10 10" width="10" height="10"><path d="M10 1.02L8.98 0 5 3.98 1.02 0 0 1.02 3.98 5 0 8.98 1.02 10 5 6.02 8.98 10 10 8.98 6.02 5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Header Action Toggles -->
+    <div class="header-actions">
+      <!-- Add Project Button -->
+      <button id="btn-add-project" class="header-icon-btn" title="Add New Project">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+      <!-- Reminders / Timers Button -->
+      <button id="btn-toggle-reminders" class="header-icon-btn" title="Reminders & Timers">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      </button>
+      <!-- TrackXpense Ledger Button -->
+      <button id="btn-open-ledger" class="header-icon-btn" title="TrackXpense Ledger">
+        <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="currentColor"/></svg>
+      </button>
+      <!-- Settings Options Button -->
+      <button id="btn-toggle-settings" class="header-icon-btn" title="Settings Configurations">
+        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+      </button>
+    </div>
+
+    <!-- Main View Switcher Body -->
+    <main class="app-body">
+      
+      <!-- VIEW 1: Projects Grid (Default View) -->
+      <section id="view-projects" class="view-pane active">
+        <div class="view-header">
+          <h1>Workspace Projects</h1>
+        </div>
+        <div class="projects-grid" id="projects-list">
+          <!-- Dynamic Project Cards -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: Settings Configuration View (Split layout hidden by default) -->
+      <section id="view-settings" class="view-pane split-layout">
+        <!-- Sidebar Menu -->
+        <aside class="sidebar">
+          <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-tab="softwares">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+              Software Links
+            </a>
+            <a href="#" class="nav-item" data-tab="focus">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              Focus Mode & Blocklist
+            </a>
+            <a href="#" class="nav-item" data-tab="system">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+              System Configurations
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <button id="btn-save-all" class="btn btn-primary">Save All Settings</button>
+          </div>
+        </aside>
+
+        <!-- Right Side Settings Content -->
+        <div class="main-content">
+          <!-- 1. Software Links Tab -->
+          <div id="tab-content-softwares" class="tab-content active">
+            <div class="tab-header">
+              <h1>Software Links</h1>
+              <button id="btn-add-software" class="icon-action-btn" title="Add New Software">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </button>
+            </div>
+            <div class="settings-card-container" id="softwares-list">
+              <!-- Dynamic Software Cards -->
+            </div>
+          </div>
+
+          <!-- 2. Focus Mode & Distractions Tab -->
+          <div id="tab-content-focus" class="tab-content">
+            <div class="tab-header">
+              <h1>Focus Mode & Distractions</h1>
+              <button id="btn-add-distraction" class="icon-action-btn" title="Add Blocked App">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </button>
+            </div>
+            
+            <div class="settings-card card-info">
+              <div class="card-details">
+                <span class="card-title">How Focus Mode Works</span>
+                <span class="card-desc">Entering Focus Mode (via `/focus` in the command bar) terminates these processes automatically to maintain cognitive efficiency.</span>
+              </div>
+            </div>
+
+            <div class="settings-card-container" id="distractions-list">
+              <!-- Dynamic Blocked Apps List -->
+            </div>
+          </div>
+
+          <!-- 3. System Settings Tab -->
+          <div id="tab-content-system" class="tab-content">
+            <div class="tab-header">
+              <h1>System Configurations</h1>
+            </div>
+            
+            <div class="settings-card">
+              <div class="card-details">
+                <span class="card-title">Default Projects Directory</span>
+                <span class="card-desc">Base directory for creating auto-named workspace folders.</span>
+              </div>
+              <div class="card-actions">
+                <input type="text" id="default-dir-input" class="text-input" placeholder="e.g. C:\Users\Username\Projects">
+              </div>
+            </div>
+            
+            <div class="settings-card">
+              <div class="card-details">
+                <span class="card-title">Global Activation Hotkey</span>
+                <span class="card-desc">Press this combination globally to summon or dismiss the launcher.</span>
+              </div>
+              <div class="card-actions">
+                <input type="text" id="hotkey-input" class="text-input" readonly placeholder="Record Hotkey">
+                <button id="btn-record-hotkey" class="btn btn-secondary">Record</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="card-details">
+                <span class="card-title">Exit Dashboard Engine</span>
+                <span class="card-desc">Terminate the background listener and fully quit the cockpit system.</span>
+              </div>
+              <div class="card-actions">
+                <button id="btn-quit-app" class="btn btn-danger">Exit App</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Reminders and Timers History -->
+      <section id="view-reminders" class="view-pane">
+        <div class="view-header">
+          <h1>Reminders & Focus Timers</h1>
+          <button id="btn-clear-history" class="icon-action-btn" title="Clear Past History">
+            <svg viewBox="0 0 24 24"><path d="M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3v10zM14 5h-3l-1-1H6L5 5H2v2h12V5z"/></svg>
+          </button>
+        </div>
+
+        <!-- Add Reminder form quick panel -->
+        <div class="reminder-quick-add settings-card">
+          <div class="card-details">
+            <span class="card-title">Quick Schedule</span>
+            <span class="card-desc">Set a time-based focus timer or desktop reminder notification.</span>
+            <div class="reminder-form-row">
+              <select id="reminder-type-select" class="select-input">
+                <option value="timer">Timer</option>
+                <option value="reminder" selected>Reminder</option>
+              </select>
+              <input type="text" id="reminder-text-input" class="text-input" placeholder="e.g. Stretch / Drink water">
+              <input type="number" id="reminder-mins-input" class="text-input" min="1" value="25" style="width: 70px;">
+              <span class="input-unit-label">mins</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button id="btn-save-reminder" class="icon-action-btn primary-action" title="Schedule Now">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reminders-sections">
+          <!-- Active Reminders Column -->
+          <div class="reminder-list-section">
+            <h2>Active Countdowns</h2>
+            <div id="active-reminders-list" class="settings-card-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Past Reminders Column -->
+          <div class="reminder-list-section">
+            <h2>Completed & Cancelled</h2>
+            <div id="past-reminders-list" class="settings-card-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Project Files Explorer -->
+      <section id="view-project-explorer" class="view-pane">
+        <div class="view-header">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <button id="btn-explorer-back" class="header-icon-btn" title="Back to Projects" style="margin-left: -6px;">
+              <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            </button>
+            <div class="explorer-title-container">
+              <h1 id="explorer-project-name">Project Files</h1>
+              <span id="explorer-project-path" class="sub-path">Loading...</span>
+            </div>
+          </div>
+          <div class="explorer-actions">
+            <button id="btn-explorer-open" class="btn btn-secondary btn-icon-text" title="Open in File Explorer">
+              <svg viewBox="0 0 24 24" class="btn-icon-svg"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+              Open Folder
+            </button>
+            <button id="btn-explorer-zip" class="btn btn-secondary btn-icon-text" title="Compress Project folder">
+              <svg viewBox="0 0 24 24" class="btn-icon-svg"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3zm-5.55-8h-2.9v3H8l4 4 4-4h-2.55z"/></svg>
+              Zip Project
+            </button>
+          </div>
+        </div>
+        <div class="explorer-body">
+          <table class="file-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Last Modified</th>
+                <th style="text-align: right; padding-right: 24px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-files-list">
+              <!-- Dynamically populated files -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+    
+    <!-- Windows 11 Fluent Status Bar -->
+    <footer class="statusbar">
+      <div class="statusbar-item">
+        <span class="status-indicator-dot active"></span>
+        <span id="status-engine-text">A.E.G.I.S. Engine: Active</span>
+      </div>
+      <div class="statusbar-separator"></div>
+      <div class="statusbar-item">
+        <span>Focus Mode:</span>
+        <span id="status-focus-text" class="status-badge-inactive">Inactive</span>
+      </div>
+      <div class="statusbar-item right-align">
+        <span>Shortcut: <kbd>Ctrl+Shift+Space</kbd></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Dialog for Adding/Editing Projects -->
+  <div id="project-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-project-title">Add Workspace Project</h2>
+      <div class="form-group">
+        <label for="modal-proj-name">Project Name</label>
+        <input type="text" id="modal-proj-name" class="text-input" placeholder="e.g. Sci-Fi Render Work">
+      </div>
+      <div class="form-group">
+        <label for="modal-proj-software">Target Software</label>
+        <select id="modal-proj-software" class="select-input">
+          <!-- Populated from Software Config -->
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="modal-proj-path">Local Path (file or folder)</label>
+        <div class="path-input-group">
+          <input type="text" id="modal-proj-path" class="text-input" placeholder="e.g. C:\Users\Default\Documents\mech.blend">
+          <button id="btn-modal-create-folder" class="btn btn-secondary btn-icon-text" title="Auto-create project folder">
+            <svg viewBox="0 0 24 24" class="btn-icon-svg"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z"/></svg>
+            Create Folder
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="modal-proj-desc">Short Description</label>
+        <input type="text" id="modal-proj-desc" class="text-input" placeholder="e.g. Cycles model lighting setup.">
+      </div>
+      <div class="modal-actions">
+        <button id="modal-proj-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-proj-save" class="btn btn-primary">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dialog for Delete Confirmation -->
+  <div id="delete-confirm-modal" class="modal hidden">
+    <div class="modal-content delete-modal-content">
+      <h2>Delete Project</h2>
+      <p id="delete-modal-warning-text" style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.4;">Are you sure you want to delete this project? Please choose how you would like to delete it.</p>
+      <div class="delete-options" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+        <button id="btn-delete-cockpit-only" class="btn btn-warning btn-block">
+          <strong>Remove from Cockpit Only</strong>
+          <span>Keep all files on disk. Only remove references from Nexus Cockpit.</span>
+        </button>
+        <button id="btn-delete-full" class="btn btn-danger btn-block">
+          <strong>Delete Cockpit & Files on Disk</strong>
+          <span class="warning-alert-text">Warning: This will permanently delete the project folder and all its contents from your hard drive!</span>
+        </button>
+      </div>
+      <div class="modal-actions" style="margin-top: 10px;">
+        <button id="btn-delete-cancel" class="btn btn-secondary" style="width: 100%;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dialog for Adding/Editing Softwares -->
+  <div id="software-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-software-title">Add Software Link</h2>
+      <div class="form-group">
+        <label for="modal-soft-name">Software Name</label>
+        <input type="text" id="modal-soft-name" class="text-input" placeholder="e.g. Godot Engine">
+      </div>
+      <div class="form-group">
+        <label for="modal-soft-path">Executable Path</label>
+        <input type="text" id="modal-soft-path" class="text-input" placeholder="e.g. C:\Program Files\Godot\godot.exe">
+      </div>
+      <div class="form-group">
+        <label for="modal-soft-color">Accent Color</label>
+        <div class="color-picker-group">
+          <input type="color" id="modal-soft-color" class="color-input" value="#478cbf">
+          <input type="text" id="modal-soft-color-hex" class="text-input" value="#478cbf" style="width: 100px;">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="modal-soft-dir">Default Projects Directory (Optional)</label>
+        <input type="text" id="modal-soft-dir" class="text-input" placeholder="e.g. C:\Users\Default\Documents\GodotProjects">
+      </div>
+      <div class="modal-actions">
+        <button id="modal-soft-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-soft-save" class="btn btn-primary">Save Software</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dialog for System Project Block -->
+  <div id="system-project-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>aegis System Guard</h2>
+      <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.4;">
+        This project represents the active core files of the <strong>aegis</strong> assistant itself. To prevent system instability, editing or removing this workspace is prohibited.
+      </p>
+      <div class="modal-actions" style="margin-top: 10px;">
+        <button id="btn-system-project-ok" class="btn btn-primary" style="width: 100%;">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

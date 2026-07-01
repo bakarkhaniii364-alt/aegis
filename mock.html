@@ -1,0 +1,187 @@
+Created At: 2026-06-15T16:09:05Z
+Completed At: 2026-06-15T16:09:05Z
+File Path: `file:///c:/Vibecode/Project%20Manager/mock.html`
+Total Lines: 1330
+Total Bytes: 63703
+Showing lines 1 to 800
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeowMinder - Desktop Study Companion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Patrick Hand for the cozy hand-drawn doodle vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Patrick+Hand&family=Delius&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FAF5EB;
+            color: #3D3A36;
+            background-image: radial-gradient(#e6ded0 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        .handwritten {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .doodle-font {
+            font-family: 'Delius', sans-serif;
+        }
+
+        /* Cozy Doodle Borders */
+        .doodle-border {
+            border: 3px solid #4A443C;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+        }
+
+        
+<truncated 41258 bytes>
+st val = inputField.value.trim();
+            inputField.value = "";
+            document.getElementById('catHead').style.transform = "none";
+
+            if (!val) return;
+
+            // Click Sound Synth
+            playSynthChime(150, 0.05);
+
+            // Playbook / Help check
+            if (val === '/help') {
+                toggleHelpModal();
+                return;
+            }
+
+            // 1. Regex parse: /remindme X [unit] Y
+            const remindRegex = /^\/remindme\s+(\d+)\s*(s|sec|seconds|m|min|minutes|h|hour|hours)?\s*(.*)$/i;
+            const remindMatch = val.match(remindRegex);
+
+            if (remindMatch) {
+                let amount = parseInt(remindMatch[1]);
+                let unit = remindMatch[2] || 'min';
+                let task = remindMatch[3] || 'Cozy reminder!';
+
+                // Normalize back to seconds
+                let multiplier = 60; // default mins
+                if (unit.startsWith('s')) multiplier = 1;
+                if (unit.startsWith('h')) multiplier = 3600;
+
+                let totalSeconds = amount * multiplier;
+                addReminder(task, totalSeconds);
+                speak(`Set timer for ${amount} ${unit}! ⏱️`);
+                toggleWidget(); // Hide window instantly like a true background utility
+                return;
+            }
+
+            // 2. Focus timer check: /focus X
+            const focusRegex = /^\/focus\s*(\d+)?/i;
+            const focusMatch = val.match(focusRegex);
+            if (focusMatch) {
+                let minutes = parseInt(focusMatch[1]) || 25;
+                startFocusMode(minutes);
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+Created At: 2026-06-15T16:09:07Z
+Completed At: 2026-06-15T16:09:07Z
+File Path: `file:///c:/Vibecode/Project%20Manager/mock.html`
+Total Lines: 1330
+Total Bytes: 63703
+Showing lines 801 to 1330
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+                toggleWidget(); // hide to let user focus
+                return;
+            }
+
+            // 3. Quick notes scratchpad: /note X
+            const noteRegex = /^\/note\s+(.*)/i;
+            const noteMatch = val.match(noteRegex);
+            if (noteMatch) {
+                let text = noteMatch[1];
+                addScratchpadItem(text);
+                speak(`Added "${text}" to notes! 📝`);
+                return;
+            }
+
+            // 4. Music deck commands: /play X
+            const playRegex = /^\/play\s+(\w+)/i;
+            const playMatch = val.match(playRegex);
+            if (playMatch) {
+                let source = playMatch[1].toLowerCase();
+                if (source === 'lofi' || source === 'rain') {
+                    toggleAmbientMusic(source, true);
+                } else if (source === 'stop') {
+                    stopAllAmbient();
+                } else {
+                    speak("Type '/play lofi' or '/play rain'!");
+                }
+                return;
+            }
+
+            // 5. Shop command: /shop
+            if (val.toLowerCase() === '/shop') {
+                speak("Here are my cute cosmetics! Buy them with fishbones! Shop opened! 🛍️");
+                document.getElementById('shop-wizard').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // Default feedback i
+<truncated 22364 bytes>
+
+
+                    // Apply slow warming envelope attack & release
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.04, now + 0.5); // quiet background synth level
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+
+                    osc.connect(gainNode);
+                    gainNode.connect(synthFilter);
+
+                    osc.start(now);
+                    osc.stop(now + 4);
+                });
+
+                step = (step + 1) % progressions.length;
+            };
+
+            // Trigger initial
+            triggerNextChord();
+            window.lofiInterval = setInterval(triggerNextChord, 4000);
+        }
+
+        // Custom Web Audio Single Chime Utility for UI Click and Alarm Feedback
+        function playSynthChime(frequency, duration) {
+            if (!audioCtx) initAudioEngine();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+    </script>
+</body>
+
+</html>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

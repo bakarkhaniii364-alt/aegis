@@ -1,0 +1,58 @@
+{
+  "hotkey": "ctrl+shift+space",
+  "softwares": {
+    "Blender": {
+      "exec_path": "C:\\Program Files\\Blender Foundation\\Blender 4.2\\blender.exe",
+      "icon_color": "#E87D0D"
+    },
+    "Photoshop": {
+      "exec_path": "C:\\Program Files\\Adobe\\Adobe Photoshop 2024\\Photoshop.exe",
+      "icon_color": "#31A8FF"
+    },
+    "Antigravity IDE": {
+      "exec_path": "C:\\Program Files\\Antigravity\\antigravity.exe",
+      "icon_color": "#8B5CF6"
+    },
+    "VS Code": {
+      "exec_path": "code",
+      "icon_color": "#007ACC"
+    }
+  },
+  "projects": [
+    {
+      "name": "Antigravity Physics Engine",
+      "software": "Antigravity IDE",
+      "path": "C:\\Users\\Default\\Documents\\gravity_engine",
+      "description": "C++ WebAssembly workspace."
+    },
+    {
+      "name": "AEGIS",
+      "software": "Antigravity IDE",
+      "path": "C:\\Projects\\AEGIS",
+      "description": "Automated Engine for Guidance, Integration, and Scheduling source files.",
+      "isSystem": true
+    }
+  ],
+  "distractions": [
+    "chrome.exe",
+    "msedge.exe",
+    "firefox.exe",
+    "brave.exe",
+    "discord.exe",
+    "steam.exe",
+    "spotify.exe",
+    "epicgameslauncher.exe"
+  ],
+  "reminders": [
+    {
+      "id": "tr_1781540967789_hw8mtbs9d",
+      "type": "reminder",
+      "text": "Quick Reminder",
+      "duration": 25,
+      "createdAt": "2026-06-15T16:29:27.790Z",
+      "expiresAt": "2026-06-15T16:54:27.792Z",
+      "status": "cancelled"
+    }
+  ],
+  "default_projects_dir": "C:\\Users\\absal\\OneDrive\\Documents\\NexusProjects"
+}
